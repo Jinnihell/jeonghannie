@@ -813,11 +813,13 @@ app.get('/download-backup', requireAuth, requireRole('admin'), async (req: Reque
   }
 });
 
-// Start Server
+// Start Server - only for local development
 const PORT = process.env.PORT || 3000;
-app.listen(PORT, () => {
-  console.log(`🚀 ESCR DQMS Server running at http://localhost:${PORT}`);
-  console.log(`Default admin: username=admin, password=Admin@123`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 ESCR DQMS Server running at http://localhost:${PORT}`);
+    console.log(`Default admin: username=admin, password=Admin@123`);
+  });
+}
 
 export default app;
